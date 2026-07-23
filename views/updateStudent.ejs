@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Student</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            padding: 40px 20px;
+        }
+
+        .card {
+            max-width: 450px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            padding: 11px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #0069d9;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: #343a40;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Update Student Details</h1>
+
+        <!-- Action dynamic hai aur result._id use karta hai -->
+        <form action="/update/<%= result._id %>" method="POST">
+            <div class="form-group">
+                <label for="name">Student Name</label>
+                <input type="text" id="name" name="name" value="<%= result.name %>" placeholder="Enter Student Name"
+                    required />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Student Email</label>
+                <input type="email" id="email" name="email" value="<%= result.email %>"
+                    placeholder="Enter Student Email" required />
+            </div>
+
+            <div class="form-group">
+                <label for="age">Student Age</label>
+                <input type="number" id="age" name="age" value="<%= result.age %>" placeholder="Enter Student Age"
+                    required />
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" id="department" name="department" value="<%= result.department %>"
+                    placeholder="Enter Department" required />
+            </div>
+
+            <button type="submit" class="btn-submit">Update Student</button>
+        </form>
+
+        <a href="/ui" class="back-link">← Cancel and Back to List</a>
+    </div>
+
+</body>
+
+</html>
